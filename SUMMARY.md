@@ -201,7 +201,7 @@ Playlistur parses video IDs out of whatever YouTube URL format you throw at it a
 
 **Write terms with yourself, sign them by hand, and seal them — then keep a ledger of whether you kept them.**
 
-Pact accepts that a personal contract can't be enforced and adds friction and evidence instead. A wax seal is drawn from a SHA-256 hash of the exact signed terms, so any later edit shows. Amending or releasing a signed pact means filing a request and waiting out a cooling-off period you chose in advance.
+Pact accepts that a personal contract can't be enforced and adds friction and evidence instead. A wax seal is drawn from a SHA-256 hash of the exact signed terms, so any later edit shows. Amending or releasing a signed pact means filing a request and waiting out a cooling-off period you chose in advance. Articles marked irrevocable skip that path entirely: no request ever unlocks them.
 
 ### What it does
 
@@ -211,6 +211,7 @@ Pact accepts that a personal contract can't be enforced and adds friction and ev
 - **Seal and verify** — tamper-evident fingerprint of the terms; logging never changes it.
 - **Ledger** — streaks, per-period quotas, due and achieved states, undoable entries.
 - **Amend or release** — request, then 0 h – 30 d cooling-off; prior versions archived.
+- **Irrevocable articles** — opt-in per article; once sealed they can never be amended, released or removed, amendments carry them forward locked, and a lapse protocol is required.
 - **Sealed letter** — hidden until the review date.
 - **Export** — print / save as PDF, `.ics` calendar dates, JSON backup and import, stale-backup reminder.
 

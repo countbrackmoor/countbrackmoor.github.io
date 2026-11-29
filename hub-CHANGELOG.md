@@ -7,6 +7,13 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-11-28 — Pact 1.1.0 summary update
+
+### Changed
+- `SUMMARY.md` Page 8 (Pact): irrevocable articles added to the description and feature list. Tool changes are logged in `pact/CHANGELOG.md`.
+
+---
+
 ## 2026-11-28 — Pact card
 
 ### Added
