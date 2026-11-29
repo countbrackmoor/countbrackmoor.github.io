@@ -558,6 +558,7 @@
     .sc-rank       { background: radial-gradient(ellipse at center, rgba(200,247,42,0.06) 0%, transparent 70%); }
     .sc-playlistur { background: radial-gradient(ellipse at center, rgba(230,48,48,0.07) 0%, transparent 70%); }
     .sc-system     { background: radial-gradient(ellipse at center, rgba(95,212,255,0.08) 0%, transparent 70%); }
+    .sc-nms        { background: radial-gradient(ellipse at center, rgba(0,229,255,0.08) 0%, transparent 70%); }
     .sc-pact       { background: radial-gradient(ellipse at center, rgba(176,58,53,0.09) 0%, rgba(242,233,214,0.03) 45%, transparent 72%); }
 
     .sc-glyph { width: 80px; height: 80px; opacity: 0.9; }
@@ -621,6 +622,23 @@
       from { opacity: 0; }
       to   { opacity: 1; }
     }
+
+    /* ── BADGES + GAME TIERS ── */
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: var(--ink);
+    }
+    #sec-games-featured:not(:empty) + #sec-games { margin-top: 24px; }
 
     /* ── ARCHIVE ── */
     .archive > summary { list-style: none; cursor: none; }
@@ -722,6 +740,7 @@
       .card-cta-bar { margin: 0 -28px; padding: 14px 28px; }
       .small-cards { grid-template-columns: 1fr; }
       .sc-content .card-cta-bar { margin: 16px -28px 0; }
+      .sc-visual { height: 120px; }
     }
   </style>
 </head>
@@ -775,7 +794,8 @@
         <span class="sl-text">Game Apps</span>
         <span class="sl-rule"></span>
       </div>
-      <div class="project-cards" id="sec-games"></div>
+      <div class="project-cards" id="sec-games-featured"></div>
+      <div class="small-cards" id="sec-games"></div>
 
       <!-- ─────── ARCHIVE ───────
            Hidden until at least one manifest entry has status: 'archived'. -->
@@ -1046,6 +1066,39 @@
         </a>
   </template>
 
+  <template id="tpl-nms-small">
+        <!-- NMS GUIDE — SMALL CARD (used when not featured) -->
+        <a class="small-card" href="/NMS-guide-tool/">
+          <div class="sc-visual sc-nms">
+            <div class="sc-glyph">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Atlas hex -->
+                <path d="M40 12 L64 26 L64 54 L40 68 L16 54 L16 26 Z" stroke="#00e5ff" stroke-width="1.4" fill="rgba(0,229,255,0.05)" stroke-linejoin="round"/>
+                <!-- Stars -->
+                <circle cx="28" cy="30" r="1.2" fill="#ffffff"/>
+                <circle cx="50" cy="24" r="1" fill="#f5a623"/>
+                <circle cx="56" cy="44" r="1.3" fill="#ffffff"/>
+                <circle cx="34" cy="52" r="1" fill="#2ecc71"/>
+                <circle cx="24" cy="44" r="0.8" fill="#ffffff" opacity="0.6"/>
+                <!-- Core -->
+                <circle cx="40" cy="40" r="6" stroke="rgba(0,229,255,0.6)" stroke-width="1"/>
+                <circle cx="40" cy="40" r="2" fill="#00e5ff"/>
+              </svg>
+            </div>
+            <span class="sc-visual-label" style="color: rgba(0,229,255,0.5);">// No Man's Sky</span>
+          </div>
+          <div class="sc-content">
+            <div class="sc-tag">Fan Guide · Beacon &amp; Voyagers Era</div>
+            <div class="sc-title">Traveller's Codex</div>
+            <p class="sc-desc">Fan reference manuals for No Man's Sky — Settlements, Freighters &amp; Frigates, Trading &amp; Crafting, Vehicles and more. Fact-checked against Beacon and Voyagers era updates.</p>
+            <div class="card-cta-bar">
+              <span class="card-cta-text">Open Codex</span>
+              <span class="card-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+  </template>
+
   <template id="tpl-horrified">
         <!-- HORRIFIED D&D CARD -->
         <a class="project-card" href="/horrifiedTool/" target="_blank" rel="noopener">
@@ -1230,22 +1283,26 @@
     //   id           matches <template id="tpl-[id]">
     //   section      'productivity' | 'games'
     //   status       'active' | 'archived'
+    //   tier         games only: 'featured' (large card, tpl-[id])
+    //                or 'standard' (small card, tpl-[id]-small)
+    //   badge        optional corner label: 'New' | 'Updated' | 'Beta'
+    //                (featured cards always show 'Featured')
     //   order        sort order within its section (lower = first)
     //   archived     'YYYY-MM' — shown on the archive row
     //   name, blurb  used only for the compact archive row
     //   To archive a tool: set status: 'archived' and archived: 'YYYY-MM'.
     // ═══════════════════════════════════════════════════════════════
     const TOOLS = [
-      { id: 'system',     section: 'productivity', status: 'active', order: 10, name: 'The System',               blurb: 'Solo Leveling–style self-improvement tracker.' },
-      { id: 'rank',       section: 'productivity', status: 'active', order: 20, name: 'Rank',                     blurb: 'Stack-rank any list by pairwise comparison.' },
-      { id: 'office',     section: 'productivity', status: 'active', order: 30, name: 'Office Tracker',           blurb: 'Hybrid work attendance tracker.' },
-      { id: 'onespan',    section: 'productivity', status: 'active', order: 40, name: 'OneSpan',                  blurb: 'Span labeling annotation server for NLP datasets.' },
-      { id: 'playlistur', section: 'productivity', status: 'active', order: 50, name: 'Playlistur',               blurb: 'YouTube URL list to a shareable queue link.' },
-      { id: 'pact',       section: 'productivity', status: 'active', order: 60, name: 'Pact',                     blurb: 'Self-contract: sign, seal, track.' },
-      { id: 'nms',        section: 'games',        status: 'active', order: 10, name: "NMS Traveller's Codex",    blurb: "No Man's Sky fan reference manuals." },
-      { id: 'horrified',  section: 'games',        status: 'active', order: 20, name: 'Horrified: D&D Toolkit',   blurb: 'New-player toolkit for Horrified: D&D.' },
-      { id: 'poketeamer', section: 'games',        status: 'active', order: 30, name: 'PokéTeamer',               blurb: 'Pokémon Shield & Scarlet team analyzer.' },
-      { id: 'palworld',   section: 'games',        status: 'active', order: 40, name: 'Palworld Base Planner',    blurb: 'Palworld 1.0 base layout and unlock planner.' },
+      { id: 'system',     section: 'productivity', status: 'active',   order: 10,                      name: 'The System',               blurb: 'Solo Leveling–style self-improvement tracker.' },
+      { id: 'rank',       section: 'productivity', status: 'active',   order: 20,                      name: 'Rank',                     blurb: 'Stack-rank any list by pairwise comparison.' },
+      { id: 'office',     section: 'productivity', status: 'active',   order: 30,                      name: 'Office Tracker',           blurb: 'Hybrid work attendance tracker.' },
+      { id: 'pact',       section: 'productivity', status: 'active',   order: 60, badge: 'New',        name: 'Pact',                     blurb: 'Self-contract: sign, seal, track.' },
+      { id: 'horrified',  section: 'games',        status: 'active',   order: 20, tier: 'featured',    name: 'Horrified: D&D Toolkit',   blurb: 'New-player toolkit for Horrified: D&D.' },
+      { id: 'nms',        section: 'games',        status: 'active',   order: 10, tier: 'standard',    name: "NMS Traveller's Codex",    blurb: "No Man's Sky fan reference manuals." },
+      { id: 'onespan',    section: 'productivity', status: 'archived', order: 40, archived: '2026-11', name: 'OneSpan',                  blurb: 'Span labeling annotation server for NLP datasets.' },
+      { id: 'playlistur', section: 'productivity', status: 'archived', order: 50, archived: '2026-11', name: 'Playlistur',               blurb: 'YouTube URL list to a shareable queue link.' },
+      { id: 'poketeamer', section: 'games',        status: 'archived', order: 30, archived: '2026-11', name: 'PokéTeamer',               blurb: 'Pokémon Shield & Scarlet team analyzer.' },
+      { id: 'palworld',   section: 'games',        status: 'archived', order: 40, archived: '2026-11', name: 'Palworld Base Planner',    blurb: 'Palworld 1.0 base layout and unlock planner.' },
     ];
 
     // ── RENDER ──
@@ -1257,6 +1314,19 @@
         games:        document.getElementById('sec-games'),
       };
       const archiveRows = document.getElementById('sec-archive');
+      const featuredSlot = document.getElementById('sec-games-featured');
+
+      function withBadge(frag, label) {
+        if (!label) return frag;
+        const card = frag.querySelector('a');
+        if (card) {
+          const b = document.createElement('span');
+          b.className = 'card-badge';
+          b.textContent = label;
+          card.appendChild(b);
+        }
+        return frag;
+      }
 
       function fmtDate(ym) {
         const m = /^(\d{4})-(\d{2})$/.exec(ym || '');
@@ -1298,15 +1368,23 @@
           if (tool.status === 'archived') {
             archiveRows.appendChild(archiveRow(tool, tpl));
             archivedCount++;
+          } else if (tool.section === 'games' && tool.tier !== 'standard') {
+            // Featured (the default for games): large card in the stack above the grid
+            featuredSlot.appendChild(withBadge(tpl.content.cloneNode(true), 'Featured'));
+          } else if (tool.section === 'games') {
+            // Standard game: small card in the grid; falls back to the large card if no small template exists
+            const small = document.getElementById('tpl-' + tool.id + '-small');
+            if (small) sections.games.appendChild(withBadge(small.content.cloneNode(true), tool.badge));
+            else { console.warn('[hub] no small template for', tool.id); featuredSlot.appendChild(withBadge(tpl.content.cloneNode(true), tool.badge)); }
           } else {
             const target = sections[tool.section];
             if (!target) { console.warn('[hub] unknown section', tool.section, 'for', tool.id); return; }
-            target.appendChild(tpl.content.cloneNode(true));
+            target.appendChild(withBadge(tpl.content.cloneNode(true), tool.badge));
           }
         });
         // Templates without a manifest entry never render — flag them.
         document.querySelectorAll('template[id^="tpl-"]').forEach(t => {
-          const id = t.id.slice(4);
+          const id = t.id.slice(4).replace(/-small$/, '');
           if (!TOOLS.some(x => x.id === id)) console.warn('[hub] template has no manifest entry:', id);
         });
         if (archivedCount > 0) {

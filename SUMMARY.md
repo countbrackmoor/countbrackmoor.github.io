@@ -1,6 +1,6 @@
 # SUMMARY — gorgon.live
 
-*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module and 28 November 2026 to add the tenth. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
+*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module, 28 November 2026 to add the tenth, and 28 November 2026 again for the Featured tier and Archive section. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
 
 ---
 
@@ -8,9 +8,11 @@
 
 **Ten tools, one static host.**
 
-gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects ten self-contained web tools — six productivity, four game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`.
+gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects ten self-contained web tools — six productivity, four game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`. Six are active on the hub (four productivity, two game); four are archived but still live at their URLs.
 
 The through-line is a deliberate constraint: almost everything is a single HTML file with no build step, no accounts, and no backend. State, where it exists, lives in `localStorage`; data leaves the browser only when the user exports it. The hub itself is one `index.html` plus a shared `nav.js` that sub-tools load as `../nav.js` to get a slim "← gorgon.live" bar — and which silently does nothing when a file is opened locally.
+
+The hub's cards are driven by a `TOOLS` manifest inside `index.html`: each entry sets a tool's section, order, status, and — for games — tier. One game holds the **Featured** slot as a large card; other active games sit in a two-column grid of small cards. Archived tools leave their sections and appear as compact rows in a collapsed Archive section at the bottom, under a notice that they are likely not maintained.
 
 ### The ten modules
 
@@ -19,13 +21,13 @@ The through-line is a deliberate constraint: almost everything is a single HTML 
 | The System | `/theSystem/` | Solo Leveling–inspired self-improvement tracker |
 | Rank | `/rank/` | Pairwise-comparison prioritizer for any list |
 | Office Tracker | `/office-tracker/` | Hybrid-work attendance across overlapping periods |
-| OneSpan | `/OneSpan--Span-Labeling-Tool/` | Span-labeling annotation server for NLP datasets |
-| Playlistur | `/playlistur/` | YouTube URLs → shareable queue link, no OAuth |
+| OneSpan *(archived)* | `/OneSpan--Span-Labeling-Tool/` | Span-labeling annotation server for NLP datasets |
+| Playlistur *(archived)* | `/playlistur/` | YouTube URLs → shareable queue link, no OAuth |
 | Pact | `/pact/` | Personal contract — sign, seal, track, amend with cooling-off |
 | Traveller's Codex | `/NMS-guide-tool/` | No Man's Sky field manuals, Beacon & Voyagers era |
 | Horrified Toolkit | `/horrifiedTool/` | New-player reference for Horrified: D&D |
-| PokéTeamer | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
-| Palworld Base Planner | `/palworld-planner/` | Adjustable base-layout planner for Palworld 1.0.x |
+| PokéTeamer *(archived)* | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
+| Palworld Base Planner *(archived)* | `/palworld-planner/` | Adjustable base-layout planner for Palworld 1.0.x |
 
 ### At a glance
 
@@ -40,7 +42,7 @@ The through-line is a deliberate constraint: almost everything is a single HTML 
 
 ## Page 2 — Contents
 
-Page order follows the hub's own layout: productivity apps first in the two-column grid, game apps below in stacked full-width cards.
+Page order follows the hub's sections: productivity apps first, game apps second. Archived modules keep their pages here and are marked as archived.
 
 **Front matter**
 
@@ -145,6 +147,8 @@ The hard part isn't counting days, it's that requirement windows stagger and ove
 
 ## Page 6 — OneSpan
 
+> **Hub status:** archived 28 November 2026 — listed in the hub's Archive section as likely unmaintained; still live at its URL.
+
 *Productivity · Module 4 · `gorgon.live/OneSpan--Span-Labeling-Tool/`*
 
 **A span-labeling annotation server for NLP datasets — the one module on the hub with a real backend.**
@@ -170,6 +174,8 @@ Everything else here is a file you open. OneSpan is a FastAPI server you run, be
 ---
 
 ## Page 7 — Playlistur
+
+> **Hub status:** archived 28 November 2026 — listed in the hub's Archive section as likely unmaintained; still live at its URL.
 
 *Productivity · Module 5 · `gorgon.live/playlistur/`*
 
@@ -250,11 +256,13 @@ The Codex is written for travellers at every stage, from a first-time settlement
 | **Scope** | Fact-checked against Beacon and Voyagers updates (2025) |
 | **Standing** | Unofficial fan project — not affiliated with or endorsed by Hello Games |
 
-> **Worth fixing:** the repo now ships **seven** manual pages, but the repo README still describes four, and the hub card still reads "4 Manuals" and lists Settlements / Freighters / Trading / Ships. Base Building, Exocrafts, and Multi-Tools are live but invisible to anyone reading the hub.
+> **Worth fixing:** the repo now ships **seven** manual pages, but the repo README still describes four, and the hub card still reads "4 Manuals" and lists Settlements / Freighters / Trading / Ships. Base Building, Exocrafts, and Multi-Tools are live but invisible to anyone reading the hub. *Update 28 November 2026:* the Codex now shows on the hub as a small card whose description ends "and more"; the large card (with the "4 Manuals" pills) is only used if NMS is featured again, so the pills are still stale there.
 
 ---
 
 ## Page 10 — Horrified D&D Toolkit
+
+> **Hub status:** Featured — the large card at the top of Game Apps (since 28 November 2026).
 
 *Game · Module 8 · `gorgon.live/horrifiedTool/`*
 
@@ -290,6 +298,8 @@ It surfaces the rules people actually reach for at the table: what order to reso
 
 ## Page 11 — PokéTeamer
 
+> **Hub status:** archived 28 November 2026 — listed in the hub's Archive section as likely unmaintained; still live at its URL.
+
 *Game · Module 9 · `gorgon.live/pokemon-team-builder/`*
 
 **Type coverage, matchup analysis, and gap-based suggestions for Pokémon Shield and Scarlet teams.**
@@ -317,6 +327,8 @@ Pick up to six Pokémon and PokéTeamer reports both sides of the type chart: de
 ---
 
 ## Page 12 — Palworld Base Planner
+
+> **Hub status:** archived 28 November 2026 — listed in the hub's Archive section as likely unmaintained; still live at its URL.
 
 *Game · Module 10 · `gorgon.live/palworld-planner/` · Palworld 1.0.x, data checked 9–11 November 2026*
 

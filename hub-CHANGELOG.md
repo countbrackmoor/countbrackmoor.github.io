@@ -7,6 +7,24 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-11-28 — Featured tier, badges, first archive pass
+
+### Added
+- Manifest `tier` field for games: `featured` renders the large card (`tpl-[id]`) in `#sec-games-featured` with a "Featured" badge; `standard` renders a small card (`tpl-[id]-small`) in the new `#sec-games` small-card grid. Games without a small template fall back to the large card (console warning).
+- Manifest `badge` field (`New` | `Updated` | `Beta`): gold corner label (`.card-badge`) on any active card. Pact marked `New`.
+- `tpl-nms-small`: small Traveller's Codex card with a new 80×80 glyph (Atlas hex, stars, core) and `.sc-nms` cyan radial gradient. Its description lists the manuals and ends "and more" rather than "4 Manuals".
+
+### Changed
+- Horrified D&D Toolkit is the Featured game. NMS Traveller's Codex moved to a small card.
+- Archived (2026-11): OneSpan, Playlistur, PokéTeamer, Palworld Base Planner. They now appear only as rows in the Archive section; all four tools stay live at their URLs and their repos are unchanged.
+- Phone (≤700px): small-card visual band 160px → 120px.
+- Template-without-manifest check ignores the `-small` suffix.
+- Page height with the Archive closed: desktop 4,123px → 2,749px; phone 6,252px → 3,504px.
+- README: tier/badge documented; Projects tables split into active and Archived.
+- `SUMMARY.md`: Page 1 counts and manifest paragraph; module table marks archived; Page 2 ordering note; hub-status lines on Pages 6, 7, 10, 11, 12; Page 9 note on the NMS card.
+
+---
+
 ## 2026-11-28 — Manifest-driven layout + Archive section
 
 ### Added
