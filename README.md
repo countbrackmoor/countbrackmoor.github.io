@@ -8,7 +8,7 @@ Personal landing page and project hub, served via GitHub Pages at [gorgon.live](
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page |
+| `index.html` | Landing page — card templates + `TOOLS` manifest + render script |
 | `medusa.png` | Caravaggio's *Medusa* (c. 1597, Uffizi) — circular crop, transparent background |
 | `nav.js` | Optional site-wide nav bar injected into project sub-repos |
 
@@ -34,12 +34,22 @@ To add it to a project, place these lines immediately before `</body>`:
 
 ---
 
+## Hub layout (manifest)
+
+Cards are not placed by hand. A `TOOLS` array at the top of the `<script>` in `index.html` lists every tool with its `section` (`productivity` | `games`), `order` and `status` (`active` | `archived`). Each card's markup lives in a `<template id="tpl-[id]">` block; the script clones active cards into their section.
+
+- **Add a tool:** add a `<template id="tpl-[id]">` with the card, plus a manifest entry.
+- **Archive a tool:** set `status: 'archived'` and `archived: 'YYYY-MM'`. It moves to a collapsed Archive section at the bottom as a compact row. The tool itself stays live at its URL. The section only appears once something is archived.
+
+---
+
 ## Projects
 
 ### Productivity Apps
 
 | Repo | Live URL | Description |
 |---|---|---|
+| [theSystem](https://github.com/countbrackmoor/theSystem) | [gorgon.live/theSystem/](https://gorgon.live/theSystem/) | Solo Leveling–inspired self-improvement tracker — daily quests, five stats, penalties |
 | [rank](https://github.com/countbrackmoor/rank) | [gorgon.live/rank/](https://gorgon.live/rank/) | Pairwise comparison prioritizer — stack-rank any list head-to-head |
 | [office-tracker](https://github.com/countbrackmoor/office-tracker) | [gorgon.live/office-tracker/](https://gorgon.live/office-tracker/) | Hybrid work attendance tracker with overlapping requirement periods |
 | [OneSpan--Span-Labeling-Tool](https://github.com/countbrackmoor/OneSpan--Span-Labeling-Tool) | [gorgon.live/OneSpan--Span-Labeling-Tool/](https://gorgon.live/OneSpan--Span-Labeling-Tool/) | Span labeling annotation server for NLP datasets (FastAPI backend, Kubeflow/JupyterLab) |

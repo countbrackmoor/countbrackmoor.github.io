@@ -622,6 +622,96 @@
       to   { opacity: 1; }
     }
 
+    /* ── ARCHIVE ── */
+    .archive > summary { list-style: none; cursor: none; }
+    .archive > summary::-webkit-details-marker { display: none; }
+    .archive-summary .section-label { margin-bottom: 24px; }
+    .archive-toggle {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--dim);
+      flex-shrink: 0;
+      -webkit-transition: -webkit-transform 0.3s ease, color 0.3s ease;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .archive[open] .archive-toggle { -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+    .archive-summary:hover .sl-text,
+    .archive-summary:hover .archive-toggle { color: var(--gold); }
+
+    .archive-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      line-height: 1.8;
+      text-transform: uppercase;
+      color: rgba(232,230,220,0.38);
+      border-left: 1px solid var(--gold);
+      padding: 2px 0 2px 14px;
+      margin: 0 0 20px;
+    }
+
+    .archive-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .archive-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto 20px;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      opacity: 0.62;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .archive-row:hover { opacity: 1; background: var(--stone); }
+    .archive-row:hover .card-arrow { transform: translate(4px, -4px); color: var(--gold); }
+
+    .ar-glyph {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(0.55);
+    }
+    .ar-glyph svg, .ar-glyph img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ar-glyph * { animation: none !important; }
+
+    .ar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .ar-blurb {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--steel);
+      margin-top: 2px;
+    }
+    .ar-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .archive-row { grid-template-columns: 32px 1fr 18px; gap: 14px; }
+      .ar-glyph { width: 30px; height: 30px; }
+      .ar-date { grid-column: 2; grid-row: 2; margin-top: -6px; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 700px) {
       .page { padding: 0 24px; }
@@ -670,6 +760,7 @@
     </header>
 
     <!-- PROJECTS -->
+    <!-- Cards are rendered from the TOOLS manifest at the bottom of this file. -->
     <section class="projects">
 
       <!-- ─────── PRODUCTIVITY APPS ─────── -->
@@ -677,9 +768,39 @@
         <span class="sl-text">Productivity Apps</span>
         <span class="sl-rule"></span>
       </div>
+      <div class="small-cards" id="sec-productivity"></div>
 
-      <div class="small-cards">
+      <!-- ─────── GAME APPS ─────── -->
+      <div class="section-label spaced">
+        <span class="sl-text">Game Apps</span>
+        <span class="sl-rule"></span>
+      </div>
+      <div class="project-cards" id="sec-games"></div>
 
+      <!-- ─────── ARCHIVE ───────
+           Hidden until at least one manifest entry has status: 'archived'. -->
+      <details class="archive" id="archive" hidden>
+        <summary class="archive-summary">
+          <div class="section-label spaced">
+            <span class="sl-text">Archive · <span id="archiveCount">0</span></span>
+            <span class="sl-rule"></span>
+            <span class="archive-toggle" aria-hidden="true">+</span>
+          </div>
+        </summary>
+        <p class="archive-note">Builds in this section are likely not maintained. They still open as last left — use at your discretion.</p>
+        <div class="archive-rows" id="sec-archive"></div>
+      </details>
+
+    </section>
+
+
+  </div><!-- /page -->
+
+  <!-- ─────── CARD TEMPLATES ───────
+       Card markup lives here. The TOOLS manifest (script below) decides
+       which section each card renders in, its order, and whether it is
+       archived. To add a tool: add a <template id="tpl-[id]"> + a manifest entry. -->
+  <template id="tpl-system">
         <!-- THE SYSTEM -->
         <a class="small-card" href="/theSystem/" target="_blank" rel="noopener">
           <div class="sc-visual sc-system">
@@ -717,7 +838,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-rank">
         <!-- RANK -->
         <a class="small-card" href="/rank/" target="_blank" rel="noopener">
           <div class="sc-visual sc-rank">
@@ -748,7 +871,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-office">
         <!-- OFFICE TRACKER -->
         <a class="small-card" href="/office-tracker/" target="_blank" rel="noopener">
           <div class="sc-visual sc-office">
@@ -785,7 +910,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-onespan">
         <!-- ONESPAN -->
         <a class="small-card" href="/OneSpan--Span-Labeling-Tool/" target="_blank" rel="noopener">
           <div class="sc-visual sc-onespan">
@@ -813,7 +940,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-playlistur">
         <!-- PLAYLISTUR -->
         <a class="small-card" href="/playlistur/" target="_blank" rel="noopener">
           <div class="sc-visual sc-playlistur">
@@ -844,7 +973,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-pact">
         <!-- PACT -->
         <a class="small-card" href="/pact/" target="_blank" rel="noopener">
           <div class="sc-visual sc-pact">
@@ -879,17 +1010,9 @@
             </div>
           </div>
         </a>
+  </template>
 
-      </div><!-- /small-cards -->
-
-      <!-- ─────── GAME APPS ─────── -->
-      <div class="section-label spaced">
-        <span class="sl-text">Game Apps</span>
-        <span class="sl-rule"></span>
-      </div>
-
-      <div class="project-cards">
-
+  <template id="tpl-nms">
         <!-- NMS GUIDE CARD -->
         <a class="project-card" href="/NMS-guide-tool/">
           <div class="card-visual">
@@ -921,7 +1044,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-horrified">
         <!-- HORRIFIED D&D CARD -->
         <a class="project-card" href="/horrifiedTool/" target="_blank" rel="noopener">
           <div class="card-visual hf-visual">
@@ -956,7 +1081,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-poketeamer">
         <!-- POKÉTEAMER CARD -->
         <a class="project-card" href="/pokemon-team-builder/" target="_blank" rel="noopener">
           <div class="card-visual pt-visual">
@@ -1014,7 +1141,9 @@
             </div>
           </div>
         </a>
+  </template>
 
+  <template id="tpl-palworld">
         <!-- PALWORLD BASE PLANNER CARD -->
         <a class="project-card" href="/palworld-planner/" target="_blank" rel="noopener">
           <div class="card-visual pb-visual">
@@ -1091,14 +1220,105 @@
             </div>
           </div>
         </a>
+  </template>
 
-      </div><!-- /project-cards -->
-
-    </section>
-
-  </div><!-- /page -->
 
   <script>
+    // ═══════════════════════════════════════════════════════════════
+    // TOOLS MANIFEST — single source of truth for hub layout
+    // ───────────────────────────────────────────────────────────────
+    //   id           matches <template id="tpl-[id]">
+    //   section      'productivity' | 'games'
+    //   status       'active' | 'archived'
+    //   order        sort order within its section (lower = first)
+    //   archived     'YYYY-MM' — shown on the archive row
+    //   name, blurb  used only for the compact archive row
+    //   To archive a tool: set status: 'archived' and archived: 'YYYY-MM'.
+    // ═══════════════════════════════════════════════════════════════
+    const TOOLS = [
+      { id: 'system',     section: 'productivity', status: 'active', order: 10, name: 'The System',               blurb: 'Solo Leveling–style self-improvement tracker.' },
+      { id: 'rank',       section: 'productivity', status: 'active', order: 20, name: 'Rank',                     blurb: 'Stack-rank any list by pairwise comparison.' },
+      { id: 'office',     section: 'productivity', status: 'active', order: 30, name: 'Office Tracker',           blurb: 'Hybrid work attendance tracker.' },
+      { id: 'onespan',    section: 'productivity', status: 'active', order: 40, name: 'OneSpan',                  blurb: 'Span labeling annotation server for NLP datasets.' },
+      { id: 'playlistur', section: 'productivity', status: 'active', order: 50, name: 'Playlistur',               blurb: 'YouTube URL list to a shareable queue link.' },
+      { id: 'pact',       section: 'productivity', status: 'active', order: 60, name: 'Pact',                     blurb: 'Self-contract: sign, seal, track.' },
+      { id: 'nms',        section: 'games',        status: 'active', order: 10, name: "NMS Traveller's Codex",    blurb: "No Man's Sky fan reference manuals." },
+      { id: 'horrified',  section: 'games',        status: 'active', order: 20, name: 'Horrified: D&D Toolkit',   blurb: 'New-player toolkit for Horrified: D&D.' },
+      { id: 'poketeamer', section: 'games',        status: 'active', order: 30, name: 'PokéTeamer',               blurb: 'Pokémon Shield & Scarlet team analyzer.' },
+      { id: 'palworld',   section: 'games',        status: 'active', order: 40, name: 'Palworld Base Planner',    blurb: 'Palworld 1.0 base layout and unlock planner.' },
+    ];
+
+    // ── RENDER ──
+    (function renderHub() {
+      const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const FALLBACK_GLYPH = '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 16 C6 9, 26 9, 30 16 C26 23, 6 23, 2 16Z" stroke="#6e6e66" stroke-width="1"/><circle cx="16" cy="16" r="5" stroke="#c9a84c" stroke-width="1"/><circle cx="16" cy="16" r="2" fill="#c9a84c" opacity="0.6"/></svg>';
+      const sections = {
+        productivity: document.getElementById('sec-productivity'),
+        games:        document.getElementById('sec-games'),
+      };
+      const archiveRows = document.getElementById('sec-archive');
+
+      function fmtDate(ym) {
+        const m = /^(\d{4})-(\d{2})$/.exec(ym || '');
+        return m ? 'Archived ' + MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1] : 'Archived';
+      }
+
+      function archiveRow(tool, tpl) {
+        const card = tpl.content.querySelector('a');
+        const row = document.createElement('a');
+        row.className = 'archive-row';
+        row.href = card ? card.getAttribute('href') : '#';
+        if (card && card.getAttribute('target')) { row.target = card.getAttribute('target'); row.rel = 'noopener'; }
+
+        const glyph = document.createElement('div');
+        glyph.className = 'ar-glyph';
+        const art = tpl.content.querySelector('.sc-glyph svg, .card-visual svg, .card-visual img');
+        if (art) glyph.appendChild(art.cloneNode(true)); else glyph.innerHTML = FALLBACK_GLYPH;
+
+        const text = document.createElement('div');
+        const name = document.createElement('div'); name.className = 'ar-name';  name.textContent = tool.name;
+        const blurb = document.createElement('div'); blurb.className = 'ar-blurb'; blurb.textContent = tool.blurb || '';
+        text.appendChild(name); text.appendChild(blurb);
+
+        const date = document.createElement('span'); date.className = 'ar-date'; date.textContent = fmtDate(tool.archived);
+        const arrow = document.createElement('span'); arrow.className = 'card-arrow'; arrow.textContent = '↗';
+
+        row.appendChild(glyph); row.appendChild(text); row.appendChild(date); row.appendChild(arrow);
+        return row;
+      }
+
+      try {
+        // Active: by order. Archived: most recently archived first.
+        const active   = TOOLS.filter(t => t.status !== 'archived').sort((a, b) => a.order - b.order);
+        const archived = TOOLS.filter(t => t.status === 'archived').sort((a, b) => String(b.archived || '').localeCompare(String(a.archived || '')));
+        let archivedCount = 0;
+        active.concat(archived).forEach(tool => {
+          const tpl = document.getElementById('tpl-' + tool.id);
+          if (!tpl) { console.warn('[hub] no template for', tool.id); return; }
+          if (tool.status === 'archived') {
+            archiveRows.appendChild(archiveRow(tool, tpl));
+            archivedCount++;
+          } else {
+            const target = sections[tool.section];
+            if (!target) { console.warn('[hub] unknown section', tool.section, 'for', tool.id); return; }
+            target.appendChild(tpl.content.cloneNode(true));
+          }
+        });
+        // Templates without a manifest entry never render — flag them.
+        document.querySelectorAll('template[id^="tpl-"]').forEach(t => {
+          const id = t.id.slice(4);
+          if (!TOOLS.some(x => x.id === id)) console.warn('[hub] template has no manifest entry:', id);
+        });
+        if (archivedCount > 0) {
+          document.getElementById('archive').hidden = false;
+          document.getElementById('archiveCount').textContent = archivedCount;
+        }
+      } catch (err) {
+        console.error('[hub] render failed', err);
+        sections.productivity.innerHTML = '<p class="sc-desc">The tool list failed to load. Reload the page.</p>';
+      }
+    })();
+
     // ── CUSTOM CURSOR ──
     const cursor     = document.getElementById('cursor');
     const cursorRing = document.getElementById('cursorRing');
@@ -1119,14 +1339,15 @@
       requestAnimationFrame(animRing);
     })();
 
-    document.querySelectorAll('a, button').forEach(el => {
+    document.querySelectorAll('a, button, summary').forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
     });
 
     // ── NMS STARFIELD CANVAS ──
+    // Canvas only exists when the NMS card is active (not archived)
     const canvas = document.getElementById('nmsCanvas');
-    const ctx    = canvas.getContext('2d');
+    const ctx    = canvas ? canvas.getContext('2d') : null;
     let W, H, stars = [], nebulae = [];
 
     function resize() {
@@ -1209,9 +1430,11 @@
       requestAnimationFrame(draw);
     }
 
-    window.addEventListener('resize', resize);
-    resize();
-    requestAnimationFrame(draw);
+    if (canvas) {
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(draw);
+    }
   </script>
 
 </body>

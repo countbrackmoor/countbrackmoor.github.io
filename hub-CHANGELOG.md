@@ -7,6 +7,26 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-11-28 — Manifest-driven layout + Archive section
+
+### Added
+- `TOOLS` manifest (top of the hub `<script>`): one entry per tool with `id`, `section` (`productivity` | `games`), `status` (`active` | `archived`), `order`, `archived` (`YYYY-MM`), and `name`/`blurb` for the archive row. The manifest is now the single source of truth for which section a card appears in and in what order.
+- Card markup moved into `<template id="tpl-[id]">` blocks after `/page`; a render script clones each active card into `#sec-productivity` or `#sec-games`.
+- Archive section at the bottom of the page: collapsible `<details>`, closed by default, labelled `Archive · N`, hidden entirely while no tool is archived. Archived tools render as compact rows (36px glyph cloned from the card, name, one-line blurb, `Archived Mon YYYY` stamp, ↗ link) at reduced opacity, sorted most recently archived first. Notice: "Builds in this section are likely not maintained."
+- Fallback eye glyph for archive rows when a card has no SVG/IMG art (currently NMS, which uses a canvas).
+- Console warnings for a manifest entry without a template, a template without a manifest entry, or an unknown section. A render failure shows a reload message instead of a blank page.
+
+### Changed
+- NMS starfield canvas setup only runs if `#nmsCanvas` exists, so archiving NMS can't break the page.
+- Custom-cursor hover growth now also applies to `<summary>` (the Archive toggle).
+- README: new "Hub layout (manifest)" section; `index.html` row updated; added the missing The System row to the Productivity Apps table.
+
+### Notes
+- No visual change to the live hub: all ten tools are `active`. Before/after full-page renders at 1280px and 390px were pixel-identical.
+- To archive a tool: set `status: 'archived'` and `archived: 'YYYY-MM'` in its manifest entry. To add a tool: add a `<template id="tpl-[id]">` and a manifest entry.
+
+---
+
 ## 2026-11-28 — Pact 1.1.0 summary update
 
 ### Changed
