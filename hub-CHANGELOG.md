@@ -7,6 +7,19 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-11-28 — Pact card
+
+### Added
+- Pact card at the end of the Productivity Apps grid (wax-red/parchment `.sc-pact` radial gradient, contract-sheet SVG glyph with signature stroke and wax seal, `// Self-Contract` label)
+- README Productivity Apps row for `countbrackmoor/pact`
+- `SUMMARY.md` Page 8 — Pact; game pages renumbered 9–12 and modules 7–10; module count nine → ten; The System page orphan-card note marked resolved
+
+### Notes
+- Productivity grid is now six cards — three full rows, no orphan.
+- Tool changes are logged in `pact/CHANGELOG.md`.
+
+---
+
 ## 2026-11-11 — Palworld planner accuracy pass
 
 ### Changed

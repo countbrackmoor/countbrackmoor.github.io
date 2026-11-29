@@ -44,6 +44,7 @@ To add it to a project, place these lines immediately before `</body>`:
 | [office-tracker](https://github.com/countbrackmoor/office-tracker) | [gorgon.live/office-tracker/](https://gorgon.live/office-tracker/) | Hybrid work attendance tracker with overlapping requirement periods |
 | [OneSpan--Span-Labeling-Tool](https://github.com/countbrackmoor/OneSpan--Span-Labeling-Tool) | [gorgon.live/OneSpan--Span-Labeling-Tool/](https://gorgon.live/OneSpan--Span-Labeling-Tool/) | Span labeling annotation server for NLP datasets (FastAPI backend, Kubeflow/JupyterLab) |
 | [playlistur](https://github.com/countbrackmoor/playlistur) | [gorgon.live/playlistur/](https://gorgon.live/playlistur/) | YouTube playlist builder via undocumented `watch_videos?video_ids=` endpoint — no OAuth |
+| [pact](https://github.com/countbrackmoor/pact) | [gorgon.live/pact/](https://gorgon.live/pact/) | Personal contract builder — sign, seal (SHA-256), track, amend with cooling-off, print to PDF |
 
 ### Game Apps
 

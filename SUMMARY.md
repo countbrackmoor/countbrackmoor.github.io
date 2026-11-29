@@ -1,18 +1,18 @@
 # SUMMARY — gorgon.live
 
-*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
+*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module and 28 November 2026 to add the tenth. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
 
 ---
 
 ## Page 1 — gorgon.live
 
-**Nine tools, one static host.**
+**Ten tools, one static host.**
 
-gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects nine self-contained web tools — five productivity, four game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`.
+gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects ten self-contained web tools — six productivity, four game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`.
 
 The through-line is a deliberate constraint: almost everything is a single HTML file with no build step, no accounts, and no backend. State, where it exists, lives in `localStorage`; data leaves the browser only when the user exports it. The hub itself is one `index.html` plus a shared `nav.js` that sub-tools load as `../nav.js` to get a slim "← gorgon.live" bar — and which silently does nothing when a file is opened locally.
 
-### The nine modules
+### The ten modules
 
 | Module | Route | What it is |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ The through-line is a deliberate constraint: almost everything is a single HTML 
 | Office Tracker | `/office-tracker/` | Hybrid-work attendance across overlapping periods |
 | OneSpan | `/OneSpan--Span-Labeling-Tool/` | Span-labeling annotation server for NLP datasets |
 | Playlistur | `/playlistur/` | YouTube URLs → shareable queue link, no OAuth |
+| Pact | `/pact/` | Personal contract — sign, seal, track, amend with cooling-off |
 | Traveller's Codex | `/NMS-guide-tool/` | No Man's Sky field manuals, Beacon & Voyagers era |
 | Horrified Toolkit | `/horrifiedTool/` | New-player reference for Horrified: D&D |
 | PokéTeamer | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
@@ -43,7 +44,7 @@ Page order follows the hub's own layout: productivity apps first in the two-colu
 
 **Front matter**
 
-1. [gorgon.live](#page-1--gorgonlive) — the hub, the constraint, and the nine modules at a glance
+1. [gorgon.live](#page-1--gorgonlive) — the hub, the constraint, and the ten modules at a glance
 2. Contents — this page
 
 **Productivity apps**
@@ -53,13 +54,14 @@ Page order follows the hub's own layout: productivity apps first in the two-colu
 5. [Office Tracker](#page-5--office-tracker) — a year of weekdays against overlapping requirement periods
 6. [OneSpan](#page-6--onespan) — the one module with a server behind it
 7. [Playlistur](#page-7--playlistur) — a queue link from an undocumented endpoint
+8. [Pact](#page-8--pact) — a contract with yourself, sealed and tracked
 
 **Game apps**
 
-8. [No Man's Sky — Traveller's Codex](#page-8--no-mans-sky--travellers-codex) — long-form field manuals, each with its own atmosphere
-9. [Horrified D&D Toolkit](#page-9--horrified-dd-toolkit) — eleven modules and a pace tracker that survives a refresh
-10. [PokéTeamer](#page-10--pokéteamer) — coverage, matchups, and gap-filling suggestions
-11. [Palworld Base Planner](#page-11--palworld-base-planner) — base roles, unlock ladder, carry list and material totals from four settings
+9. [No Man's Sky — Traveller's Codex](#page-9--no-mans-sky--travellers-codex) — long-form field manuals, each with its own atmosphere
+10. [Horrified D&D Toolkit](#page-10--horrified-dd-toolkit) — eleven modules and a pace tracker that survives a refresh
+11. [PokéTeamer](#page-11--pokéteamer) — coverage, matchups, and gap-filling suggestions
+12. [Palworld Base Planner](#page-12--palworld-base-planner) — base roles, unlock ladder, carry list and material totals from four settings
 
 ---
 
@@ -85,7 +87,7 @@ The premise borrows the anime's conceit: an interface that assigns you Daily Que
 | **Added** | June 2026, positioned first in the productivity grid |
 | **Repo** | `countbrackmoor/theSystem` |
 
-> Adding this card put the productivity section at five, leaving an orphan in the two-column grid. The changelog logs that as accepted for now — a sixth tool or a compact mode resolves it later.
+> Adding this card put the productivity section at five, leaving an orphan in the two-column grid. The changelog logged that as accepted at the time; Pact became the sixth card in November 2026 and closed the gap.
 
 ---
 
@@ -193,9 +195,38 @@ Playlistur parses video IDs out of whatever YouTube URL format you throw at it a
 
 ---
 
-## Page 8 — No Man's Sky — Traveller's Codex
+## Page 8 — Pact
 
-*Game · Module 6 · `gorgon.live/NMS-guide-tool/` · Beacon & Voyagers era, 2025*
+*Productivity · Module 6 · `gorgon.live/pact/`*
+
+**Write terms with yourself, sign them by hand, and seal them — then keep a ledger of whether you kept them.**
+
+Pact accepts that a personal contract can't be enforced and adds friction and evidence instead. A wax seal is drawn from a SHA-256 hash of the exact signed terms, so any later edit shows. Amending or releasing a signed pact means filing a request and waiting out a cooling-off period you chose in advance.
+
+### What it does
+
+- **Six article types** — Quit, Start, Habit (N× per period for a duration), Limit (≤ N per period), Deadline, Custom; each with an optional reason and lapse protocol.
+- **Counsel's notes** — a linter that blocks signing until the pact is complete and flags brittle terms (forever-terms with no lapse protocol, five or more articles, no review date, abrupt withdrawal from alcohol or medication).
+- **Signing** — typed name must match, hand-drawn signature, optional witness co-signature on the same device.
+- **Seal and verify** — tamper-evident fingerprint of the terms; logging never changes it.
+- **Ledger** — streaks, per-period quotas, due and achieved states, undoable entries.
+- **Amend or release** — request, then 0 h – 30 d cooling-off; prior versions archived.
+- **Sealed letter** — hidden until the review date.
+- **Export** — print / save as PDF, `.ics` calendar dates, JSON backup and import, stale-backup reminder.
+
+| | |
+| --- | --- |
+| **Stack** | Single HTML file · vanilla JS · no build step · Google Fonts is the only external request |
+| **Type** | IM Fell English SC · Cormorant Garamond · Space Mono |
+| **Accent** | Wax red `#7d1d1d` on parchment `#f2e9d6` |
+| **Persistence** | `localStorage` key `pact.store` (schema-versioned); nothing leaves the browser |
+| **Repo** | `countbrackmoor/pact` |
+
+---
+
+## Page 9 — No Man's Sky — Traveller's Codex
+
+*Game · Module 7 · `gorgon.live/NMS-guide-tool/` · Beacon & Voyagers era, 2025*
 
 **A fan-made field-manual collection, each manual a long-form deep dive with its own atmospheric UI.**
 
@@ -222,9 +253,9 @@ The Codex is written for travellers at every stage, from a first-time settlement
 
 ---
 
-## Page 9 — Horrified D&D Toolkit
+## Page 10 — Horrified D&D Toolkit
 
-*Game · Module 7 · `gorgon.live/horrifiedTool/`*
+*Game · Module 8 · `gorgon.live/horrifiedTool/`*
 
 **The official rulebook is thorough but dense. This keeps new players unblocked mid-game, in one tab.**
 
@@ -256,9 +287,9 @@ It surfaces the rules people actually reach for at the table: what order to reso
 
 ---
 
-## Page 10 — PokéTeamer
+## Page 11 — PokéTeamer
 
-*Game · Module 8 · `gorgon.live/pokemon-team-builder/`*
+*Game · Module 9 · `gorgon.live/pokemon-team-builder/`*
 
 **Type coverage, matchup analysis, and gap-based suggestions for Pokémon Shield and Scarlet teams.**
 
@@ -284,9 +315,9 @@ Pick up to six Pokémon and PokéTeamer reports both sides of the type chart: de
 
 ---
 
-## Page 11 — Palworld Base Planner
+## Page 12 — Palworld Base Planner
 
-*Game · Module 9 · `gorgon.live/palworld-planner/` · Palworld 1.0.x, data checked 9–11 November 2026*
+*Game · Module 10 · `gorgon.live/palworld-planner/` · Palworld 1.0.x, data checked 9–11 November 2026*
 
 **Set your level, base count, worker cap and World Tree status; the base layout, unlock ladder, carry list, build checklist and material totals follow.**
 
