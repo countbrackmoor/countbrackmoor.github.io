@@ -1,20 +1,20 @@
 # SUMMARY — gorgon.live
 
-*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module, 28 November 2026 to add the tenth, and 28 November 2026 again for the Featured tier and Archive section. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
+*Compiled 4 August 2026; updated 10 November 2026 to add the ninth module, 28 November 2026 to add the tenth, and 28 November 2026 again for the Featured tier and Archive section, and 3 December 2026 to add the eleventh module. Sources: hub `index.html` and `CHANGELOG.md`, per-repo READMEs, and the module files themselves.*
 
 ---
 
 ## Page 1 — gorgon.live
 
-**Ten tools, one static host.**
+**Eleven tools, one static host.**
 
-gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects ten self-contained web tools — six productivity, four game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`. Six are active on the hub (four productivity, two game); four are archived but still live at their URLs.
+gorgon.live is a personal landing page and project hub served from GitHub Pages, fronted by Cloudflare. It collects eleven self-contained web tools — six productivity, five game — each living in its own repo and deployed independently at `gorgon.live/<repo>/`. Seven are active on the hub (four productivity, three game); four are archived but still live at their URLs.
 
 The through-line is a deliberate constraint: almost everything is a single HTML file with no build step, no accounts, and no backend. State, where it exists, lives in `localStorage`; data leaves the browser only when the user exports it. The hub itself is one `index.html` plus a shared `nav.js` that sub-tools load as `../nav.js` to get a slim "← gorgon.live" bar — and which silently does nothing when a file is opened locally.
 
 The hub's cards are driven by a `TOOLS` manifest inside `index.html`: each entry sets a tool's section, order, status, and — for games — tier. One game holds the **Featured** slot as a large card; other active games sit in a two-column grid of small cards. Archived tools leave their sections and appear as compact rows in a collapsed Archive section at the bottom, under a notice that they are likely not maintained.
 
-### The ten modules
+### The eleven modules
 
 | Module | Route | What it is |
 | --- | --- | --- |
@@ -28,6 +28,7 @@ The hub's cards are driven by a `TOOLS` manifest inside `index.html`: each entry
 | Horrified Toolkit | `/horrifiedTool/` | New-player reference for Horrified: D&D |
 | PokéTeamer *(archived)* | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
 | Palworld Base Planner *(archived)* | `/palworld-planner/` | Adjustable base-layout planner for Palworld 1.0.x |
+| GTA 6 Field Guide | `/gta6-field-guide/` | RDR2-style controls and systems for GTA 6, PS/Xbox and scheme toggles |
 
 ### At a glance
 
@@ -46,7 +47,7 @@ Page order follows the hub's sections: productivity apps first, game apps second
 
 **Front matter**
 
-1. [gorgon.live](#page-1--gorgonlive) — the hub, the constraint, and the ten modules at a glance
+1. [gorgon.live](#page-1--gorgonlive) — the hub, the constraint, and the eleven modules at a glance
 2. Contents — this page
 
 **Productivity apps**
@@ -64,6 +65,7 @@ Page order follows the hub's sections: productivity apps first, game apps second
 10. [Horrified D&D Toolkit](#page-10--horrified-dd-toolkit) — eleven modules and a pace tracker that survives a refresh
 11. [PokéTeamer](#page-11--pokéteamer) — coverage, matchups, and gap-filling suggestions
 12. [Palworld Base Planner](#page-12--palworld-base-planner) — base roles, unlock ladder, carry list and material totals from four settings
+13. [GTA 6 Field Guide](#page-13--gta-6-field-guide) — the Red Dead way to play Leonida, on any controller and scheme
 
 ---
 
@@ -262,7 +264,7 @@ The Codex is written for travellers at every stage, from a first-time settlement
 
 ## Page 10 — Horrified D&D Toolkit
 
-> **Hub status:** Featured — the large card at the top of Game Apps (since 28 November 2026).
+> **Hub status:** Small card in Game Apps since 3 December 2026 (Featured 28 November – 3 December 2026).
 
 *Game · Module 8 · `gorgon.live/horrifiedTool/`*
 
@@ -357,3 +359,30 @@ The planner exists for the late-game question of how to spread a production chai
 | **Standing** | Unofficial fan tool — not affiliated with or endorsed by Pocketpair |
 
 > Worker counts and the one-, two- and three-base layouts are estimates, not sourced. Several unlock levels are disputed between guides, and Palworld changes often, so treat the data as a November 2026 snapshot. An 11 November accuracy pass fixed the World Tree coordinate (it's in the northwest, at a negative X), four unlock levels and the Paloxite gating; the repo's `CHANGELOG.md` has the detail.
+
+---
+
+## Page 13 — GTA 6 Field Guide
+
+> **Hub status:** Featured — the large card at the top of Game Apps (since 3 December 2026).
+
+*Game · Module 11 · `gorgon.live/gta6-field-guide/`*
+
+**GTA 6 plays more like Red Dead than GTA 5. This is the reference for that: what the buttons do and how the systems work.**
+
+Ten sections drawn from a researched cheatsheet: core controls (on foot, D-pad, aiming, melee and pistol whip), Focus (Dead Eye plus Eagle Eye), the car trunk as your saddlebags, body upkeep, talking to people and the Jason/Lucia partner controls, driving and the cinematic auto-drive, wanted heat and the Criminal Profile, robberies (convenience store vs. jewelry store vs. bank vs. vault), money, and settings for an RDR2 feel.
+
+### What it does
+
+- **Controller toggle** — PlayStation (default) or Xbox; every button chip switches, including buttons inside sentences.
+- **Control scheme toggle** — Default, Classic or Left-handed. Left-handed mirrors sticks, bumpers and triggers. Classic swaps only the rows guides document as changed and highlights them.
+- **Confidence badges** — verified, reported (one source) or unverified on every item; to be removed once everything is checked.
+- **Sticky control bar** with labelled toggles and section links; choices persist per device.
+
+| | |
+| --- | --- |
+| **Stack** | Single HTML file · vanilla JS · no build step · Google Fonts is the only external request |
+| **Type** | Orbitron · Space Grotesk · Inter |
+| **Accent** | Synthwave beach: hot pink `#FF4FA3`, cyan `#3FE3FF`, sunset `#FFA05C` on deep purple `#160a2c`; palm silhouettes and a striped sun, breathing glow |
+| **Persistence** | `localStorage` key `gta6-field-guide` (schema-versioned: platform, scheme); nothing leaves the browser |
+| **Repo** | `countbrackmoor/gta6-field-guide` |

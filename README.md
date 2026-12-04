@@ -39,7 +39,7 @@ To add it to a project, place these lines immediately before `</body>`:
 Cards are not placed by hand. A `TOOLS` array at the top of the `<script>` in `index.html` lists every tool with its `section` (`productivity` | `games`), `order`, `status` (`active` | `archived`), optional `badge` (`New` | `Updated` | `Beta`) and, for games, `tier` (`featured` | `standard`). Each card's markup lives in a `<template id="tpl-[id]">` block; the script clones active cards into their section.
 
 - **Add a tool:** add a `<template id="tpl-[id]">` with the card, plus a manifest entry.
-- **Feature a game:** `tier: 'featured'` renders its large card (`tpl-[id]`) above the games grid with a "Featured" badge. `tier: 'standard'` renders its small card (`tpl-[id]-small`) in the grid. A game without a small template falls back to its large card. Currently featured: Horrified D&D Toolkit.
+- **Feature a game:** `tier: 'featured'` renders its large card (`tpl-[id]`) above the games grid with a "Featured" badge. `tier: 'standard'` renders its small card (`tpl-[id]-small`) in the grid. A game without a small template falls back to its large card. Currently featured: GTA 6 Field Guide.
 - **Archive a tool:** set `status: 'archived'` and `archived: 'YYYY-MM'`. It moves to a collapsed Archive section at the bottom as a compact row, under a "likely not maintained" notice. The tool itself stays live at its URL. The section only appears once something is archived.
 
 ---
@@ -59,7 +59,8 @@ Cards are not placed by hand. A `TOOLS` array at the top of the `<script>` in `i
 
 | Repo | Live URL | Description |
 |---|---|---|
-| [horrifiedTool](https://github.com/countbrackmoor/horrifiedTool) | [gorgon.live/horrifiedTool/](https://gorgon.live/horrifiedTool/) | New player toolkit for Horrified: D&D — 11 modules, persistent pace tracker *(Featured)* |
+| [gta6-field-guide](https://github.com/countbrackmoor/gta6-field-guide) | [gorgon.live/gta6-field-guide/](https://gorgon.live/gta6-field-guide/) | GTA 6 fan reference — RDR2-style controls and systems, PS/Xbox and control-scheme toggles *(Featured)* |
+| [horrifiedTool](https://github.com/countbrackmoor/horrifiedTool) | [gorgon.live/horrifiedTool/](https://gorgon.live/horrifiedTool/) | New player toolkit for Horrified: D&D — 11 modules, persistent pace tracker |
 | [NMS-guide-tool](https://github.com/countbrackmoor/NMS-guide-tool) | [gorgon.live/NMS-guide-tool/](https://gorgon.live/NMS-guide-tool/) | No Man's Sky Traveller's Codex — seven-module fan reference (Beacon/Voyagers era) |
 
 ### Archived

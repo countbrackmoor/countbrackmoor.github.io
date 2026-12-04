@@ -7,6 +7,21 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-12-03 — GTA 6 Field Guide featured; Horrified to a small card
+
+### Added
+- GTA 6 Field Guide (`countbrackmoor/gta6-field-guide`, `/gta6-field-guide/`) in the manifest: `order: 5`, `tier: 'featured'`.
+- `tpl-gta6`: large card with an inline-SVG synthwave beach scene (sunset sky, striped sun, ocean glints, two layers of palm silhouettes). The sun halo breathes and the glints pulse (`g6-breathe`, `g6-glint`); both stop under `prefers-reduced-motion`. Pink `.g6-card-game` and `.g6-pills` accents, gold visual label.
+- `tpl-gta6-small`: small card for when the guide isn't featured, with `.sc-gta6` pink-to-sunset radial gradient, an 80×80 glyph (striped sun on the horizon with a palm) and a breathing halo.
+- `tpl-horrified-small`: small Horrified card with `.sc-horrified` purple radial gradient and a new 80×80 eye glyph (no image dependency).
+
+### Changed
+- Featured game is now the GTA 6 Field Guide. Horrified D&D Toolkit moved to `tier: 'standard'` (small card next to the Traveller's Codex); it stays active.
+- README: GTA 6 Field Guide added to the Game Apps table; featured note updated.
+- `SUMMARY.md`: eleventh module added (Page 1 counts and table, Contents, new Page 13); Page 10 hub status updated.
+
+---
+
 ## 2026-11-28 — Featured tier, badges, first archive pass
 
 ### Added
