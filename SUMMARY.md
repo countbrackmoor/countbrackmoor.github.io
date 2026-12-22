@@ -28,7 +28,7 @@ The hub's cards are driven by a `TOOLS` manifest inside `index.html`: each entry
 | Horrified Toolkit | `/horrifiedTool/` | New-player reference for Horrified: D&D |
 | PokéTeamer *(archived)* | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
 | Palworld Base Planner *(archived)* | `/palworld-planner/` | Adjustable base-layout planner for Palworld 1.0.x |
-| GTA 6 Field Guide | `/gta6-field-guide/` | RDR2-style controls and systems for GTA 6, PS/Xbox and scheme toggles |
+| GTA 6 Field Guide | `/gta6/` | RDR2-style controls and systems for GTA 6, PS/Xbox and scheme toggles |
 
 ### At a glance
 
@@ -366,7 +366,7 @@ The planner exists for the late-game question of how to spread a production chai
 
 > **Hub status:** Featured — the large card at the top of Game Apps (since 3 December 2026).
 
-*Game · Module 11 · `gorgon.live/gta6-field-guide/`*
+*Game · Module 11 · `gorgon.live/gta6/`*
 
 **GTA 6 plays more like Red Dead than GTA 5. This is the reference for that: what the buttons do and how the systems work.**
 
@@ -385,4 +385,4 @@ Ten sections drawn from a researched cheatsheet: core controls (on foot, D-pad, 
 | **Type** | Orbitron · Space Grotesk · Inter |
 | **Accent** | Synthwave beach: hot pink `#FF4FA3`, cyan `#3FE3FF`, sunset `#FFA05C` on deep purple `#160a2c`; palm silhouettes and a striped sun, breathing glow |
 | **Persistence** | `localStorage` key `gta6-field-guide` (schema-versioned: platform, scheme); nothing leaves the browser |
-| **Repo** | `countbrackmoor/gta6-field-guide` |
+| **Repo** | `countbrackmoor/gta6` |

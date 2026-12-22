@@ -7,6 +7,15 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-12-22 — GTA 6 guide moved to /gta6/
+
+### Changed
+- GTA 6 guide repo renamed `countbrackmoor/gta6-field-guide` → `countbrackmoor/gta6`, so it now lives at `gorgon.live/gta6/`. Hub cards (`tpl-gta6`, `tpl-gta6-small`), README and SUMMARY point there.
+
+### Added
+- `gta6-field-guide/index.html`: forwards the old address to `/gta6/` (keeps `#section` links) and unregisters the old app's service worker.
+- `gta6-field-guide/sw.js`: kill-switch worker for browsers still running the old one: clears `gta6-guide-2.x` caches, unregisters, sends open windows to `/gta6/`.
+
 ## 2026-12-03 — GTA 6 Field Guide featured; Horrified to a small card
 
 ### Added

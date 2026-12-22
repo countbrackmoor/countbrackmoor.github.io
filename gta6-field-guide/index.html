@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GTA 6 guide has moved · gorgon.live</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gorgon.live/gta6/">
+<meta http-equiv="refresh" content="3;url=/gta6/">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0b0b;color:#e8e6dc;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#c9a84c}</style>
+<script>
+// The guide moved from /gta6-field-guide/ to /gta6/ (repo renamed). Retire the old app's
+// service worker (scope /gta6-field-guide/), then forward, keeping any #section link.
+(function () {
+  var done = false;
+  function go() { if (done) return; done = true; location.replace('/gta6/' + location.search + location.hash); }
+  if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      return Promise.all(rs.filter(function (r) { return /\/gta6-field-guide\/$/.test(r.scope); }).map(function (r) { return r.unregister(); }));
+    }).then(go, go);
+    setTimeout(go, 1500);
+  } else go();
+})();
+</script>
+</head>
+<body>
+<p>The GTA 6 guide has moved to <a href="/gta6/">gorgon.live/gta6</a>.<br>Your ticks and settings come with it. If you installed it as an app, reinstall it from the new address.</p>
+</body>
+</html>
