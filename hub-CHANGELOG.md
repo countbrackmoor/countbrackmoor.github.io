@@ -7,6 +7,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-12-22 (later)
+### Removed
+- Temporary `gta6/` forwarder: the guide repo is now renamed `gta6`, so its Pages site serves gorgon.live/gta6/ directly. `gta6-field-guide/` still forwards old links.
+
 ## 2026-12-22 — GTA 6 guide moved to /gta6/
 
 ### Changed
