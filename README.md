@@ -59,7 +59,7 @@ Cards are not placed by hand. A `TOOLS` array at the top of the `<script>` in `i
 
 | Repo | Live URL | Description |
 |---|---|---|
-| [gta6](https://github.com/countbrackmoor/gta6) | [gorgon.live/gta6/](https://gorgon.live/gta6/) | GTA 6 fan reference — RDR2-style controls and systems, PS/Xbox and control-scheme toggles *(Featured)* |
+| [gta6](https://github.com/countbrackmoor/gta6) | [gorgon.live/gta6/](https://gorgon.live/gta6/) | Greetings from Vice City — GTA VI Guide: RDR2-style controls and systems, unlocks, garage tracker, four themes (postcard card) *(Featured)* |
 | [horrifiedTool](https://github.com/countbrackmoor/horrifiedTool) | [gorgon.live/horrifiedTool/](https://gorgon.live/horrifiedTool/) | New player toolkit for Horrified: D&D — 11 modules, persistent pace tracker |
 | [NMS-guide-tool](https://github.com/countbrackmoor/NMS-guide-tool) | [gorgon.live/NMS-guide-tool/](https://gorgon.live/NMS-guide-tool/) | No Man's Sky Traveller's Codex — seven-module fan reference (Beacon/Voyagers era) |
 

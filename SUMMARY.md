@@ -28,7 +28,7 @@ The hub's cards are driven by a `TOOLS` manifest inside `index.html`: each entry
 | Horrified Toolkit | `/horrifiedTool/` | New-player reference for Horrified: D&D |
 | PokéTeamer *(archived)* | `/pokemon-team-builder/` | Type coverage & matchup analysis, Shield/Scarlet |
 | Palworld Base Planner *(archived)* | `/palworld-planner/` | Adjustable base-layout planner for Palworld 1.0.x |
-| GTA 6 Field Guide | `/gta6/` | RDR2-style controls and systems for GTA 6, PS/Xbox and scheme toggles |
+| Greetings from Vice City (GTA VI Guide) | `/gta6/` | RDR2-style controls and systems for GTA 6, unlocks, garage tracker, four themes |
 
 ### At a glance
 
@@ -65,7 +65,7 @@ Page order follows the hub's sections: productivity apps first, game apps second
 10. [Horrified D&D Toolkit](#page-10--horrified-dd-toolkit) — eleven modules and a pace tracker that survives a refresh
 11. [PokéTeamer](#page-11--pokéteamer) — coverage, matchups, and gap-filling suggestions
 12. [Palworld Base Planner](#page-12--palworld-base-planner) — base roles, unlock ladder, carry list and material totals from four settings
-13. [GTA 6 Field Guide](#page-13--gta-6-field-guide) — the Red Dead way to play Leonida, on any controller and scheme
+13. [Greetings from Vice City — GTA VI Guide](#page-13--greetings-from-vice-city--gta-vi-guide) — the Red Dead way to play Leonida, on any controller and scheme
 
 ---
 
@@ -362,7 +362,7 @@ The planner exists for the late-game question of how to spread a production chai
 
 ---
 
-## Page 13 — GTA 6 Field Guide
+## Page 13 — Greetings from Vice City — GTA VI Guide
 
 > **Hub status:** Featured — the large card at the top of Game Apps (since 3 December 2026).
 
@@ -376,13 +376,15 @@ Ten sections drawn from a researched cheatsheet: core controls (on foot, D-pad, 
 
 - **Controller toggle** — PlayStation (default) or Xbox; every button chip switches, including buttons inside sentences.
 - **Control scheme toggle** — Default, Classic or Left-handed. Left-handed mirrors sticks, bumpers and triggers. Classic swaps only the rows guides document as changed and highlights them.
-- **Confidence badges** — verified, reported (one source) or unverified on every item; to be removed once everything is checked.
+- **Confidence tags** — only unconfirmed lines are tagged Unverified.
+- **Tabs** — Mechanics, Unlocks (every gameplay unlock by chapter), Fun Stuff (cosmetic extras) and Garage (standouts, garages, car buyers).
+- **Themes** — a Theme menu switches between Vacation (default postcard), Road Trip, 80's (the original synthwave) and Retro Game Manual.
 - **Sticky control bar** with labelled toggles and section links; choices persist per device.
 
 | | |
 | --- | --- |
 | **Stack** | Single HTML file · vanilla JS · no build step · Google Fonts is the only external request |
-| **Type** | Orbitron · Space Grotesk · Inter |
-| **Accent** | Synthwave beach: hot pink `#FF4FA3`, cyan `#3FE3FF`, sunset `#FFA05C` on deep purple `#160a2c`; palm silhouettes and a striped sun, breathing glow |
-| **Persistence** | `localStorage` key `gta6-field-guide` (schema-versioned: platform, scheme); nothing leaves the browser |
+| **Type** | Per theme: Anton + Yellowtail + DM Sans (Vacation); Overpass (Road Trip); Orbitron · Space Grotesk · Inter (80's); Rubik + Press Start 2P (Manual) |
+| **Accent** | Hub card: vintage postcard, sunset `#f7b267` / sea `#1f8fa8` / stamp orange `#e0562b` on cream `#f4ead5`. Default theme matches. |
+| **Persistence** | `localStorage` key `gta6-field-guide` (schema 7: platform, scheme, ticks, chapter, theme); nothing leaves the browser |
 | **Repo** | `countbrackmoor/gta6` |

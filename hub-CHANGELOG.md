@@ -7,6 +7,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## 2026-12-22 (4.0.0 card)
+### Changed
+- GTA 6 card redone as a vintage postcard to match the guide's new default Vacation theme: "Greetings from Vice City" lettering (drawn as SVG paths, no extra fonts), sunset, palms, stamp and postmark, cream frame; title "Greetings from *Vice City*" with "A GTA 6 Guide"; new blurb and pills; small-card glyph is a postcard stamp. Manifest name "Greetings from Vice City". README and SUMMARY updated.
+
 ## 2026-12-22 (later)
 ### Removed
 - Temporary `gta6/` forwarder: the guide repo is now renamed `gta6`, so its Pages site serves gorgon.live/gta6/ directly. `gta6-field-guide/` still forwards old links.
